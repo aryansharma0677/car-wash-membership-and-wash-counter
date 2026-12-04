@@ -2,7 +2,16 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <stdexcept>
 using namespace std;
+
+class Plan {
+public:
+    const int washes;
+    const float price;
+
+    Plan(int w, float p) : washes(w), price(p) {}
+};
 
 class CarWash {
 public:
@@ -13,20 +22,12 @@ public:
     }
 
     static void showTotal() {
-        cout << "Total Washes: "
+        cout << "\nTotal Washes Done: "
              << totalWashes << endl;
     }
 };
 
 int CarWash::totalWashes = 0;
-
-class Plan {
-public:
-    const int washes;
-    const float price;
-
-    Plan(int w, float p) : washes(w), price(p) {}
-};
 
 class Member {
 public:
@@ -38,17 +39,37 @@ public:
         : name(n), balance(p.washes), plan(p) {}
 
     void washCar() {
-        balance--;
+        try {
+            if (balance <= 0) {
+                throw runtime_error("No washes remaining!");
+            }
 
-        CarWash::countWash();
+            balance--;
+            CarWash::countWash();
 
-        ofstream file("washes.txt", ios::app);
-        file << name << " - Car Washed\n";
-        file.close();
+            ofstream file("washes.txt", ios::app);
 
-        cout << "Car Washed Successfully!\n";
-        cout << "Remaining Washes: "
-             << balance << endl;
+            if (!file) {
+                throw runtime_error("File opening failed!");
+            }
+
+            file << name << " - Car Washed\n";
+            file.close();
+
+            cout << "\nCar Washed Successfully!";
+            cout << "\nRemaining Washes: " << balance << endl;
+        }
+        catch (const exception& e) {
+            cout << "\nError: " << e.what() << endl;
+        }
+    }
+
+    void showStatement() {
+        cout << "\n--- Membership Statement ---\n";
+        cout << "Member Name: " << name << endl;
+        cout << "Plan Washes: " << plan.washes << endl;
+        cout << "Plan Price: Rs. " << plan.price << endl;
+        cout << "Remaining Washes: " << balance << endl;
     }
 };
 
@@ -56,7 +77,13 @@ int main() {
     Plan p1(5, 500);
     Member m("Aryan", p1);
 
+    m.showStatement();
+
     m.washCar();
+    m.washCar();
+
+    m.showStatement();
+
     CarWash::showTotal();
 
     return 0;

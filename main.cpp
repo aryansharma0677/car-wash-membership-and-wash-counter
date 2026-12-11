@@ -4,8 +4,6 @@
 #include <string>
 #include <stdexcept>
 using namespace std;
-
-// Plan Class
 class Plan {
 private:
     const int washes;
@@ -34,9 +32,6 @@ public:
 };
 
 int Plan::totalWashes = 0;
-
-
-// Member Class
 class Member {
 private:
     string name;
@@ -71,9 +66,6 @@ public:
         Plan::addWash();
     }
 };
-
-
-// CarWash Class
 class CarWash {
 public:
     void washCar(Member& m) {
@@ -96,9 +88,6 @@ public:
              << m.getBalance() << endl;
     }
 };
-
-
-// Menu Function
 void startMenu(Member& member) {
     CarWash car;
 
@@ -146,9 +135,6 @@ void startMenu(Member& member) {
         }
     }
 }
-
-
-// Main Function
 int main() {
 
     string name;
